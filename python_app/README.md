@@ -15,6 +15,13 @@ pip install -r requirements.txt
 python -m python_app
 ```
 
+## ChatGPT / OpenAI API
+- Open the app, click **Settings**, and set:
+  - **OpenAI API key**
+  - **Model** (default `gpt-4o-mini`)
+  - Optional **Base URL** (for OpenAI-compatible providers)
+- Settings are stored locally at `python_app/data/settings.json`.
+
 ## Prompt packs (YAML/JSON)
 
 The UI lists files under `python_app/prompts/`. A prompt pack can define an `actions` list:

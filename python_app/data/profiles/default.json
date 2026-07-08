@@ -1,0 +1,8 @@
+{
+  "name": "default",
+  "controller": {
+    "min_move_steps": 18,
+    "max_move_steps": 42,
+    "jitter_px": 2
+  }
+}

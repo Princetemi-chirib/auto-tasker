@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
 from ..core.hotkeys import HotkeyListener
 from ..core.run_manager import RunManager
 from ..core.app_log import default_app_log
+from .settings_panel import SettingsPanel
 
 
 @dataclass(frozen=True)
@@ -60,6 +61,7 @@ class MainWindow(QMainWindow):
         self.btn_stop = QPushButton("Stop (F12)", self)
         self.btn_stop.setEnabled(False)
         self.btn_screenshot = QPushButton("Screenshot", self)
+        self.btn_settings = QPushButton("Settings", self)
 
         self.log = QTextEdit(self)
         self.log.setReadOnly(True)
@@ -71,6 +73,7 @@ class MainWindow(QMainWindow):
         top.addWidget(self.btn_run)
         top.addWidget(self.btn_stop)
         top.addWidget(self.btn_screenshot)
+        top.addWidget(self.btn_settings)
 
         self.screenshot_preview = QLabel(self)
         self.screenshot_preview.setMinimumHeight(220)
@@ -80,6 +83,9 @@ class MainWindow(QMainWindow):
         layout = QVBoxLayout()
         layout.addLayout(top)
         layout.addWidget(self.status_label)
+        self._settings_panel = SettingsPanel(on_log=self._log)
+        self._settings_panel.setVisible(False)
+        layout.addWidget(self._settings_panel)
         layout.addWidget(self.screenshot_preview)
         layout.addWidget(self.log, 1)
 
@@ -93,6 +99,7 @@ class MainWindow(QMainWindow):
         self.btn_run.clicked.connect(self._on_run_clicked)
         self.btn_stop.clicked.connect(self._on_stop_clicked)
         self.btn_screenshot.clicked.connect(self._on_screenshot_clicked)
+        self.btn_settings.clicked.connect(self._on_settings_clicked)
 
         # Placeholder “heartbeat” so you can see the UI is alive.
         self._tick = QTimer(self)
@@ -162,6 +169,13 @@ class MainWindow(QMainWindow):
             self.screenshot_preview.setText(f"Failed to load preview: {path}")
             return
         self.screenshot_preview.setPixmap(pix.scaled(self.screenshot_preview.size(), Qt.KeepAspectRatio, Qt.SmoothTransformation))
+
+    @Slot()
+    def _on_settings_clicked(self) -> None:
+        now = not self._settings_panel.isVisible()
+        self._settings_panel.setVisible(now)
+        self.screenshot_preview.setVisible(not now)
+        self.log.setVisible(not now)
 
     def _on_kill_switch(self) -> None:
         # Called from hotkey thread; keep it thread-safe via Qt timer.
