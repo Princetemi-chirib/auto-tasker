@@ -1,0 +1,11 @@
+name: example
+description: Demo prompt pack (placeholder).
+
+actions:
+  - type: wait
+    seconds: 0.5
+  - type: screenshot
+    file_name: "startup.png"
+  - type: wait
+    seconds: 0.5
+
